@@ -18,3 +18,22 @@ docker exec -it jenkins-container cat /var/jenkins_home/secrets/initialAdminPass
  - Admin user 
  - install git, git integration plugin
  - create git repo
+ - In Jenkins:
+    - Click New Item → Freestyle project
+    - Name it: GitHub-Build-Test
+    - Under Source Code Management, select Git
+    - Paste your GitHub repo URL
+    - If private, add credentials (GitHub username + PAT)
+    - Scroll to Build Triggers
+    - Enable: GitHub hook trigger for GITScm polling
+ - Then in Github
+    - repositories -> settings -> webhook
+        - Add new webhook:
+            - Payload URL: http://<your-system-ip>:8080/github-webhook/
+            - Content type: application/json
+            - Select: “Just the push event”
+            - Save webhook
+ - Go to Build → Add build step → Execute shell
+    - echo "Building Project..."
+      ls -l
+      echo "Build completed successfully."

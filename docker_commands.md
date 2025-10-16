@@ -37,3 +37,4 @@ docker exec -it jenkins-container cat /var/jenkins_home/secrets/initialAdminPass
     - echo "Building Project..."
       ls -l
       echo "Build completed successfully."
+      
